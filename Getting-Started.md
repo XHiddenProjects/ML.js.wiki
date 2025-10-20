@@ -1,1 +1,40 @@
-Here is a quick startup to execute the scripts.
+Here is a quick startup to load the classes
+
+
+## ML
+This sections is how to import the code and using the learning algorithms
+
+```js
+// Import ALL learning algorithms from learning.class.js 
+import * as Learning from './classes/learning.class.js';
+const ML = new Learning.ML_NAME();
+//...
+```
+
+or 
+
+```js
+//Import separately from learning.class.js 
+import {...} from './classes/learning.class.js';
+const ML = new ML_NAME();
+//...
+```
+
+
+## AI
+This section is how to import the code for AI algorithms
+```js
+// Import ALL learning algorithms from artificial_intelligence.class.js 
+import * as AI from './classes/artificial_intelligence.class.js';
+const AI = new AI.AI_Name();
+//...
+```
+
+or 
+
+```js
+//Import separately from artificial_intelligence.class.js
+import {...} from './classes/artificial_intelligence.class.js';
+const AI = new AI_NAME();
+//...
+```
