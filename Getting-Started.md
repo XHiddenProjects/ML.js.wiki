@@ -5,8 +5,8 @@ Here is a quick startup to load the classes
 This sections is how to import the code and using the learning algorithms
 
 ```js
-// Import ALL learning algorithms from learning.class.js 
-import * as Learning from './classes/learning.class.js';
+// Import ALL learning algorithms from machine_learning.class.js 
+import * as Learning from './classes/machine_learning.class.js';
 const ML = new Learning.ML_NAME();
 //...
 ```
@@ -14,8 +14,8 @@ const ML = new Learning.ML_NAME();
 or 
 
 ```js
-//Import separately from learning.class.js 
-import {...} from './classes/learning.class.js';
+//Import separately from machine_learning.class.js 
+import {...} from './classes/machine_learning.class.js';
 const ML = new ML_NAME();
 //...
 ```
