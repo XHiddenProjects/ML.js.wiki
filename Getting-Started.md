@@ -1,7 +1,7 @@
 Here is a quick startup to load the classes
 
 
-## ML
+## Importing ML class
 This sections is how to import the code and using the learning algorithms
 
 ```js
@@ -21,7 +21,7 @@ const ML = new ML_NAME();
 ```
 
 
-## AI
+## Importing AI algorithms
 This section is how to import the code for AI algorithms
 ```js
 // Import ALL learning algorithms from artificial_intelligence.class.js 
