@@ -4,6 +4,22 @@
 # Linear Regression
 **Linear regression** is a statistical and machine learning method used to model the relationship between a dependent variable (often called the response or outcome) and one or more independent variables
 ## How to use
+To use this make sure you use the `linearRegression()` method
+```js
+Supervised.linearRegression(x,y);
+/*
+ * @returns
+ * slope: number,
+ * intercept: number,
+ * predict: function(number): number,
+ * draw: function(number, number, number): number,
+ * coefficients: { slope: number, intercept: number },
+ * rSquared: number,
+ * residuals: number[],
+ * standardError: number
+ */
+```
+## Example
 To use the method here is the code to use it
 ```js
 import { Supervised } from './classes/learning.class.js';
