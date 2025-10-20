@@ -22,7 +22,7 @@ Supervised.linearRegression(x,y);
 ## Example
 To use the method here is the code to use it
 ```js
-import { Supervised } from './classes/learning.class.js';
+import { Supervised } from './classes/machine_learning.class.js';
 const ml = new Supervised();
 // Sample data points
 const xData = [1, 2, 3, 4, 5];
