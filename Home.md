@@ -2,7 +2,9 @@ This is a documentation for ML.js
 
 Click _[Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started)_ to start learning how to operate the software.
 
-Table of Contents
+***
+
+## Table of Contents
 * [Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started)
   * [Importing ML Class](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started#importing-ml-class)
   * [Importing AI Class](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started#importing-ai-algorithms) 
