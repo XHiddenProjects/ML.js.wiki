@@ -4,9 +4,9 @@
 # Linear Regression
 **Linear regression** is a statistical and machine learning method used to model the relationship between a dependent variable (often called the response or outcome) and one or more independent variables
 ## How to use
-To use this make sure you use the `linearRegression()` method
+To use this make sure you use the `LinearRegression()` method
 ```js
-Supervised.linearRegression(x,y);
+Supervised.LinearRegression(x,y);
 /*
  * @returns
  * slope: number,
@@ -25,7 +25,7 @@ To use the method here is the code to use it
 import { Supervised } from './classes/machine_learning.class.js';
 const ml = new Supervised();
 const x = [1, 2, 3], y = [2, 4, 5];
-const result = ml.linearRegression(x, y);
+const result = ml.LinearRegression(x, y);
 
 console.log(`Line: ${result.equation}`);
 console.log(`Prediction for x=4: ${result.predict(4)}`);
@@ -36,9 +36,9 @@ console.log(`Prediction for x=4: ${result.predict(4)}`);
 # Logistic Regression
 **Logistic regression** is a fundamental statistical and machine learning technique used for binary classification tasks
 ## How to use
-To use this make sure you use the `logisticRegression()` method
+To use this make sure you use the `LogisticRegression()` method
 ```js
-Supervised.logisticRegression(x,y, options = {});
+Supervised.LogisticRegression(x,y, options = {});
 /*
  * @returns
  * weights: Number[],
@@ -65,7 +65,7 @@ const x = [
 ];
 const y = [0, 0, 1, 1, 0, 1];
 // Create the logistic regression model
-const model = ml.logisticRegression(x, y, { learningRate: 0.1, iterations: 200 });
+const model = ml.LogisticRegression(x, y, { learningRate: 0.1, iterations: 200 });
 // Test the model with a new sample
 const newSample = [2.0, 3.0];
 const prediction = model.classify(newSample);
@@ -74,7 +74,7 @@ console.log("Classified as:", prediction);
 ***
 # Decision Tree
 ## How to use
-To use this make sure you use the `decisionTree()` method
+To use this make sure you use the `DecisionTree()` method
 ```js
 Supervised.decisionTree(x,y, options = {});
 /*
@@ -113,7 +113,7 @@ const data = [
 // Features names
 const features = ['sepal length', 'sepal width'];
 // Create the decision tree classifier
-const model = ml.decisionTree(data, features, {maxDepth: 3, minSamplesSplit: 2});
+const model = ml.DecisionTree(data, features, {maxDepth: 3, minSamplesSplit: 2});
 // Sample to predict
 const sample = [5.7, 3.0];
 // Make prediction
