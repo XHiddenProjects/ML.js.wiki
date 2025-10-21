@@ -204,3 +204,50 @@ const projectedSample = icaResult.project(newSample);
 console.log("Projection of new sample:", projectedSample);
 ```
 
+***
+
+# t-Distributed Stochastic Neighbor Embedding (t-SNE)
+**t-Distributed Stochastic Neighbor Embedding** is a non-linear dimensionality reduction technique primarily used for visualizing high-dimensional data in a lower-dimensional space, typically two or three dimensions
+
+## How to use
+```js
+Unsupervised.tSNE(data, options = {});
+/*
+ * @returns
+ * Number[][]
+ */
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| perplexity | Number | `30` | Controls the balance between local and global aspects of the data |
+| dim | Number | `2` | Specifies the number of dimensions for the output embedding. |
+| maxIter | Number | `1000` | The maximum number of iterations for the optimization process. | 
+| learningRate | Number | `200` | Determines the step size during the gradient descent optimization. | 
+
+## Example
+```js
+import { Unsupervised } from './classes/machine_learning.class.js';
+const ml = new Unsupervised();
+// Generate sample high-dimensional data
+const data = [];
+for (let i = 0; i < 100; i++)
+    // Create random points in 10D space
+    data.push(Array.from({ length: 10 }, () => Math.random()));
+// Run t-SNE
+const embeddedPoints = ml.tSNE(data, {
+    perplexity: 30,
+    dim: 2,
+    maxIter: 1000,
+    learningRate: 200
+});
+// Log the low-dimensional embedding
+console.log(embeddedPoints);
+```
+
+***
+
+
+
+
