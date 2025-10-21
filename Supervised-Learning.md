@@ -433,3 +433,52 @@ console.log("Predictions:", predictions);
 
 ***
 
+## AdaBoost
+**Adaptive Boosting (AdaBoost)** is an ensemble machine learning algorithm that combines multiple weak learners—typically decision stumps—into a strong predictive model.
+
+## How to use
+```js
+Supervised.AdaBoost(data, options = {});
+/*
+ * @returns
+ * predict: function(Array<number>): number,
+ * predictScore: function(Array<number>): number,
+ * predictProbability: function(Array<number>): number,
+ * stumps: Array,
+ * alphas: Array,
+ * nEstimators: number
+ */
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| nEstimators | Number | `50` | number of weak learners (typically decision trees) that the algorithm combines to form the final strong classifier. |
+
+## Example
+```js
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Sample dataset: [features..., label]
+const data = [
+  [1.0, 2.0, 0],  // features: [1.0, 2.0], label: 0
+  [1.5, 1.8, 0],
+  [5.0, 8.0, 1],
+  [8.0, 8.0, 1],
+  [1.0, 0.6, 0],
+  [9.0, 11.0, 1]
+];
+
+// Create AdaBoost model with 10 estimators
+const model = ml.AdaBoost(data, { nEstimators: 10 });
+
+// Predict a new sample
+const sample = [2.0, 3.0];
+const prediction = model.predict(sample);
+const probability = model.predictProbability(sample);
+const score = model.predictScore(sample);
+
+console.log("Prediction (0/1):", prediction);
+console.log("Prediction Probability:", probability);
+console.log("Prediction Score:", score);
+```
