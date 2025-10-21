@@ -51,10 +51,10 @@ Supervised.LogisticRegression(x,y, options = {});
 ```
 
 ## Options
-| name | type | default | Extra |
+| name | type | default | Description |
 | ---- | ---- | ------- | ----- |
-| learningRate | Number | `0.001` | |
-| iterations | Number   | `1000` |  |
+| learningRate | Number | `0.001` | Changes the learning rate |
+| iterations | Number   | `1000` | Changes the iterations being learned |
 
 ## Example
 To use the method here is the code to use it
@@ -107,10 +107,10 @@ Supervised.DecisionTree(data, features = [], options = {});
 ```
 
 ## Options
-| name | type | default | Extra |
+| name | type | default | Description |
 | ---- | ---- | ------- | ----- |
-| maxDepth | Number | `10` |    |
-| minSamplesSplit | Number | `2` | | 
+| maxDepth | Number | `10` |  Max depth of the tree  |
+| minSamplesSplit | Number | `2` | Minimum samples to split | 
 
 
 ## Example
@@ -153,12 +153,12 @@ Supervised.RandomForest(data, features = [], options = {});
  */
 ```
 ## Options
-| name | type | default | Extra |
+| name | type | default | Description |
 | ---- | ---- | ------- | ----- |
-| nEstimators | Number  | `10` |  |
-| maxDepth    | Number | `10`  |  |
-| minSamplesSplit | Number | `2` | |
-| maxFeatures | Number | `features.length|1` | | 
+| nEstimators | Number  | `10` | Number of estimators |
+| maxDepth    | Number | `10`  | Maximum depth of the tree |
+| minSamplesSplit | Number | `2` | Minimum samples to split |
+| maxFeatures | Number | `features.length|1` | Maximum features to use | 
 
 ## Example
 ```js
@@ -214,15 +214,17 @@ Supervised.SVM(features, labels, options = {});
  */
 ```
 ## Options
-| name | type | default | Extra |
+| name | type | default | Description |
 | ---- | ---- | ------- | ----- |
-| cost | Number | `1`     |     |
-| tol  | Number | `1e-4`  |     |
-| maxPasses | Number | `10` |   |
-| maxIterations | Number | `10000` |   |
-| kernal | String | `linear` |         |
-| kernalOptions | Object | `{}` | {degree: Number, gamma: Number, coef0: Number} |
-| positiveClass | Number | `1`  |  |
+| cost | Number | `1`     |  The penalty parameter that controls the trade-off between achieving a low error and maintaining a smooth decision boundary.   |
+| tol  | Number | `1e-4`  |  The tolerance for stopping criteria during optimization, determining how precise the solution needs to be.   |
+| maxPasses | Number | `10` |  The maximum number of passes over the data to perform during training without any changes before stopping. |
+| maxIterations | Number | `10000` | The maximum number of iterations allowed during the optimization process.  |
+| kernal | String | `linear` |     The type of kernel function used to transform data, options include 'linear', 'poly', 'rbf', or 'sigmoid'.    |
+| alphaTol | Number | `1e-6` | The tolerance for alpha values, determining the precision required when updating support vectors. |
+| random | Number | `Math.random()` | A function for generating randomness, used for stochastic processes within the training. |
+| kernalOptions | Object | `{degree: Number, gamma: Number, coef0: Number}` | Additional specific options for the chosen kernel, like degree for polynomial or gamma for RBF. |
+| positiveClass | Number | `1`  | The label representing the positive class in binary classification tasks. |
 
 ## Example
 ```js
