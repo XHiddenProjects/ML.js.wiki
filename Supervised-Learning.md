@@ -433,7 +433,7 @@ console.log("Predictions:", predictions);
 
 ***
 
-## AdaBoost
+# AdaBoost
 **Adaptive Boosting (AdaBoost)** is an ensemble machine learning algorithm that combines multiple weak learners—typically decision stumps—into a strong predictive model.
 
 ## How to use
