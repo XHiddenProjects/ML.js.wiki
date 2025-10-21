@@ -300,7 +300,7 @@ console.log(`Number of neighbors with this label: ${result.neighborCount}`);
 
 ***
 
-# Neural Network (Not Functional yet)
+# Neural Network
 **Neural network** is a computational model inspired by the structure and function of biological neural networks in the brain.
 
 ## How to use
@@ -330,8 +330,37 @@ Supervised.NeuralNetwork(data, features, options);
 
 ## Example
 ```js
-...
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Sample dataset: Iris-like data (sepal length, sepal width, petal length, petal width, species)
+const data = [
+  { sepalLength: 5.1, sepalWidth: 3.5, petalLength: 1.4, petalWidth: 0.2, label: 'setosa' },
+  { sepalLength: 7.0, sepalWidth: 3.2, petalLength: 4.7, petalWidth: 1.4, label: 'versicolor' },
+  { sepalLength: 6.3, sepalWidth: 3.3, petalLength: 6.0, petalWidth: 2.5, label: 'virginica' },
+  // Add more samples...
+];
+// Features to be used
+const features = ['sepalLength', 'sepalWidth', 'petalLength', 'petalWidth'];
+// Initialize the neural network
+const nn =  ml.NeuralNetwork(data, features, {
+  hiddenLayers: [10, 10], // Two hidden layers with 10 neurons each
+  epoch: 100,
+  learningRate: 0.0001,
+  activation: 'ReLU',
+  type: 'classification',
+  ratioTrainTest: 0.3,
+  debug: false,
+});
+// Test prediction
+const testSample = { sepalLength: 5.0, sepalWidth: 3.3, petalLength: 1.0, petalWidth: 0.2 };
+const predictedLabel = nn.predict(testSample);
+console.log('Predicted species:', predictedLabel);
+// Evaluate accuracy on test data
+const evaluation = nn.evaluate();
+console.log('Model accuracy:', evaluation.accuracy);
 ```
 
 
 ***
+
+
