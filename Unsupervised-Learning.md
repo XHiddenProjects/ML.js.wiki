@@ -152,4 +152,55 @@ console.log("Explained Variance Ratio:", pcaResult.explainedVarianceRatio);
 
 ***
 
+# Independent Component Analysis (ICA)
+**Independent Component Analysis (ICA)** is a computational method used to separate a multivariate signal into additive, independent components by identifying hidden factors or signals from observed data.
+
+## How to use
+```js
+Unsupervised.ICA(data, options = {});
+/*
+ * components: Array.<Array.<number>>,      // independent components (nComponents x nFeatures)
+ * transform: function(Array.<Array.<number>>): Array.<Array.<number>>,
+ * inverseTransform: function(Array.<Array.<number>>): Array.<Array.<number>>,
+ * project: function(Array.<number>): Array.<number>
+ */
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| nComponents | Number | `nFeatures` | Number of independent components to extract |
+| maxIter | Number | `200` | Maximum number of iterations |
+| tol | Number | `1e-4` | Tolerance for convergence |
+
+## Example
+```js
+import { Unsupervised } from './classes/machine_learning.class.js';
+const ml = new Unsupervised();
+// Sample data: 2 signals mixed together
+const data = [
+  [1.0, 2.0],
+  [1.5, 1.8],
+  [2.0, 1.0],
+  [2.5, 1.2],
+  [3.0, 0.8],
+  [3.5, 0.5],
+  [4.0, 0.2],
+  [4.5, -0.2],
+  [5.0, -0.5],
+  [5.5, -0.8]
+];
+// Run ICA to extract 2 independent components
+const icaResult = ml.ICA(data, { nComponents: 2, maxIter: 500, tol: 1e-5 });
+// Access the independent components
+console.log("Components (W):", icaResult.components);
+// Transform the data to the independent component space
+const transformedData = icaResult.transform(data);
+console.log("Transformed Data (Independent Components):", transformedData);
+// Project a new sample
+console.log(icaResult);
+const newSample = [3.0, 0.0];
+const projectedSample = icaResult.project(newSample);
+console.log("Projection of new sample:", projectedSample);
+```
 
