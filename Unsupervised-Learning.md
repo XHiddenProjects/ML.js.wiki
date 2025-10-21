@@ -285,5 +285,31 @@ console.log("Cluster Labels:", dbscan);
 
 ***
 
+# TSD
+**Time series decomposition** is a statistical technique that breaks down a time series into distinct components to better understand its underlying patterns.
 
+## How to use
+```js
+Unsupervised.DecomposeTimeSeries(data, seasonalPeriod = 12);
+/*
+ * @returns
+ * trend: Number[]
+ * seasonal: Number[]
+ * residual: Number[]
+ */
+```
 
+## Example
+```js
+import { Unsupervised } from './classes/machine_learning.class.js';
+const ml = new Unsupervised();
+// Sample time series data (e.g., monthly sales over 24 months)
+const sampleData = [120, 130, 125, 140, 135, 150, 155, 160, 165, 170, 175, 180,
+                    125, 135, 130, 145, 140, 155, 160, 165, 170, 175, 180, 185];
+// Call the decomposition function
+const result = ml.DecomposeTimeSeries(sampleData, 12);
+// Log the results
+console.log("Trend component:", result.trend);
+console.log("Seasonal component:", result.seasonal);
+console.log("Residual component:", result.residual);
+```
