@@ -202,7 +202,7 @@ newSamples.forEach((sample, index) => {
 
 ***
 
-# Support Vector Machines (SVM)
+# SVM
 **Support Vector Machines (SVMs)** are a set of supervised learning methods used for classification, regression, and outlier detection.
 
 ## How to use
@@ -264,7 +264,7 @@ console.log('Predictions:', predictions);
 
 ***
 
-# K-nearest neighbors (KNN)
+# KNN
 **K-nearest neighbors (KNN)** algorithm is a non-parametric, supervised learning method used for both classification and regression tasks.
 
 ## How to use
