@@ -313,7 +313,7 @@ Supervised.NeuralNetwork(data, features, options);
 ```
 
 ## Options
-| name                  | type                                                 | default                | Extra                                              |
+| name                  | type                                                 | default                | Description                                              |
 |-----------------------|------------------------------------------------------|------------------------|----------------------------------------------------|
 | hiddenLayers          | number                                               | `1`                     | Number of hidden layers                            |
 | epoch                 | number                                               | `1000`                   | Number of training epochs                          |
@@ -325,7 +325,9 @@ Supervised.NeuralNetwork(data, features, options);
 | batch                 | number                                               | `15`                     | Batch size for training                             |
 | ratioTrainTest        | number                                               | `0.8`                    | Train-test split ratio                              |
 | type                  | 'classification' \|'regression'                     | `regression`           | Output type                                         |
-| debug                 | boolean                                              | `false`                  | Debug in console                                    
+| debug                 | boolean                                              | `false`                  | Debug in console      
+| ones                  | boolean                                              | `false`                  | Sets the biases to 1's instead of 0's
+                              
 
 
 ## Example
