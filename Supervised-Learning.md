@@ -298,3 +298,40 @@ console.log(`Distance to neighbors: ${result.distance}`);
 console.log(`Number of neighbors with this label: ${result.neighborCount}`);
 ```
 
+***
+
+# Neural Network (Not Functional yet)
+**Neural network** is a computational model inspired by the structure and function of biological neural networks in the brain.
+
+## How to use
+```js
+Supervised.NeuralNetwork(data, features, options);
+/*
+ * @returns
+ * NeuralNetwork
+ */
+```
+
+## Options
+| name                  | type                                                 | default                | Extra                                              |
+|-----------------------|------------------------------------------------------|------------------------|----------------------------------------------------|
+| hiddenLayers          | number                                               | `1`                     | Number of hidden layers                            |
+| epoch                 | number                                               | `1000`                   | Number of training epochs                          |
+| learningRate          | number                                               | `0.1`                    | Learning rate                                       |
+| activation            | 'ReLU' \|'Tanh' \|'Sigmoid' \|'Linear'             | `Sigmoid`              | Activation function                                |
+| regularization        | 'none' \|'L1' \|'L2'                                | `none`                 | Regularization type                                |
+| regularizationRate    | number                                               | `0.01`                   | Regularization rate                                |
+| noise                 | number                                               | `0`                      | Noise level to add to inputs                        |
+| batch                 | number                                               | `15`                     | Batch size for training                             |
+| ratioTrainTest        | number                                               | `0.8`                    | Train-test split ratio                              |
+| type                  | 'classification' \|'regression'                     | `regression`           | Output type                                         |
+| debug                 | boolean                                              | `false`                  | Debug in console                                    
+
+
+## Example
+```js
+...
+```
+
+
+***
