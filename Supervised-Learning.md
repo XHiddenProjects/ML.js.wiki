@@ -31,6 +31,8 @@ console.log(`Line: ${result.equation}`);
 console.log(`Prediction for x=4: ${result.predict(4)}`);
 ```
 
+***
+
 # Logistic Regression
 **Logistic regression** is a fundamental statistical and machine learning technique used for binary classification tasks
 ## How to use
@@ -68,4 +70,53 @@ const model = ml.logisticRegression(x, y, { learningRate: 0.1, iterations: 200 }
 const newSample = [2.0, 3.0];
 const prediction = model.classify(newSample);
 console.log("Classified as:", prediction);
+```
+***
+# Decision Tree
+## How to use
+To use this make sure you use the `decisionTree()` method
+```js
+Supervised.decisionTree(x,y, options = {});
+/*
+ * @returns
+ * predict: (arg0: number[]) => any;
+ * tree: {
+        featureIndex: number;
+        featureName: string;
+        featureValue: number;
+        left: {
+            class: string;
+            type: string;
+        };
+        right: {
+            class: string;
+            type: string;
+        };
+        type: string;
+    };
+ * features: any[];
+ */
+```
+## Example
+```js
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Sample dataset: [feature1, feature2, label]
+const data = [
+  [5.1, 3.5, 'Setosa'],
+  [4.9, 3.0, 'Setosa'],
+  [6.2, 3.4, 'Versicolor'],
+  [5.9, 3.0, 'Versicolor'],
+  [6.9, 3.1, 'Virginica'],
+  [5.5, 2.3, 'Virginica']
+];
+// Features names
+const features = ['sepal length', 'sepal width'];
+// Create the decision tree classifier
+const model = ml.decisionTree(data, features, {maxDepth: 3, minSamplesSplit: 2});
+// Sample to predict
+const sample = [5.7, 3.0];
+// Make prediction
+const predictedClass = model.predict(sample);
+console.log("Predicted class:", predictedClass);
 ```
