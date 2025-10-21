@@ -103,7 +103,7 @@ console.log('Number of Clusters:', result.nClusters);
 
 ***
 
-# Principal Component Analysis (PCA)
+# PCA
 **Principal Component Analysis (PCA)** is a statistical technique used to reduce the dimensionality of large datasets by transforming a set of potentially correlated variables into a smaller set of uncorrelated variables called principal components.
 
 ## How to use
@@ -152,7 +152,7 @@ console.log("Explained Variance Ratio:", pcaResult.explainedVarianceRatio);
 
 ***
 
-# Independent Component Analysis (ICA)
+# ICA
 **Independent Component Analysis (ICA)** is a computational method used to separate a multivariate signal into additive, independent components by identifying hidden factors or signals from observed data.
 
 ## How to use
@@ -206,7 +206,7 @@ console.log("Projection of new sample:", projectedSample);
 
 ***
 
-# t-Distributed Stochastic Neighbor Embedding (t-SNE)
+# t-SNE
 **t-Distributed Stochastic Neighbor Embedding** is a non-linear dimensionality reduction technique primarily used for visualizing high-dimensional data in a lower-dimensional space, typically two or three dimensions
 
 ## How to use
@@ -248,7 +248,7 @@ console.log(embeddedPoints);
 
 ***
 
-# Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
+# DBSCAN
 **Density-Based Spatial Clustering of Applications with Noise (DBSCAN)** is a powerful, density-based clustering algorithm that groups together points that are closely packed while marking outliers as noise.
 
 ## How to use
