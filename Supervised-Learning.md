@@ -73,6 +73,7 @@ console.log("Classified as:", prediction);
 ```
 ***
 # Decision Tree
+A **decision tree** is a supervised machine learning algorithm used for both classification and regression tasks.
 ## How to use
 To use this make sure you use the `DecisionTree()` method
 ```js
