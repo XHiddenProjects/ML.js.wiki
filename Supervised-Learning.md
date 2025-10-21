@@ -77,7 +77,7 @@ A **decision tree** is a supervised machine learning algorithm used for both cla
 ## How to use
 To use this make sure you use the `DecisionTree()` method
 ```js
-Supervised.DecisionTree(x,y, options = {});
+Supervised.DecisionTree(data, features = [], options = {});
 /*
  * @returns
  * predict: (arg0: number[]) => any;
@@ -121,3 +121,62 @@ const sample = [5.7, 3.0];
 const predictedClass = model.predict(sample);
 console.log("Predicted class:", predictedClass);
 ```
+
+***
+
+# Random Forest
+**Random forest** is an ensemble learning method used for classification, regression.
+## How to use
+```js
+Supervised.RandomForest(data, features = [], options = {});
+/*
+ * @returns
+ * predict: function(sample): any,
+ * trees: Array,
+ * nEstimators: number,
+ * featureSubsetSize: number
+ */
+```
+## Example
+```js
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Sample dataset: [feature1, feature2, label]
+// Sample dataset: each data point is an array where last element is the label
+const data = [
+  [5.1, 3.5, 1.4, 0.2, 'setosa'],
+  [4.9, 3.0, 1.4, 0.2, 'setosa'],
+  [6.2, 3.4, 5.4, 2.3, 'virginica'],
+  [5.9, 3.0, 5.1, 1.8, 'virginica'],
+  [5.5, 2.3, 4.0, 1.3, 'versicolor'],
+  [6.5, 2.8, 4.6, 1.5, 'versicolor']
+];
+
+// Define feature names
+const features = ['sepal_length', 'sepal_width', 'petal_length', 'petal_width'];
+
+// Instantiate the Random Forest classifier
+const rf = ml.RandomForests(data, features, {
+  nEstimators: 20,
+  maxDepth: 5,
+  minSamplesSplit: 2,
+  maxFeatures: 2
+});
+
+// Example new samples to classify
+const newSamples = [
+  [5.0, 3.6, 1.4, 0.2], // Likely 'setosa'
+  [6.3, 3.3, 6.0, 2.5], // Likely 'virginica'
+  [5.7, 2.8, 4.1, 1.3]  // Likely 'versicolor'
+];
+
+// Make predictions
+newSamples.forEach((sample, index) => {
+  const predictedClass = rf.predict(sample);
+  console.log(`Sample ${index + 1}: ${sample} => Predicted class: ${predictedClass}`);
+});
+```
+
+***
+
+
