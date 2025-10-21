@@ -103,4 +103,53 @@ console.log('Number of Clusters:', result.nClusters);
 
 ***
 
+# Principal Component Analysis (PCA)
+**Principal Component Analysis (PCA)** is a statistical technique used to reduce the dimensionality of large datasets by transforming a set of potentially correlated variables into a smaller set of uncorrelated variables called principal components.
+
+## How to use
+```js
+Unsupervised.PCA(data, options = {});
+/*
+ * @returns
+ * components: Array.<Array.<number>>,      // principal axes (nComponents x nFeatures)
+ * explainedVariance: Array.<number>,       // variance explained by each component
+ * mean: Array.<number>,                    // per-feature mean used for centering
+ * transform: function(Array.<Array.<number>>): Array.<Array.<number>>,
+ * inverseTransform: function(Array.<Array.<number>>): Array.<Array.<number>>,
+ * project: function(Array.<number>): Array.<number>,
+ * explainedVarianceRatio: Array.<number>
+ */
+```
+
+## Options
+|name|type|default|description|
+| -- | -- | ----- | --------- |
+| nComponents | Number\|null | `null` | Number of principal components to keep |
+| maxIter | Number | `1000` | Max iterations for power method |
+| tol | Number | `1e-9` | Tolerance for power method convergence |
+
+## Example
+```js
+import { Unsupervised } from './classes/machine_learning.class.js';
+const ml = new Unsupervised();
+// Generate synthetic data: 100 samples around a line
+const data = [];
+for (let i = 0; i < 100; i++) {
+    const x = Math.random() * 10;
+    const y = 2 * x + Math.random() * 2; // linear relation with noise
+    data.push([x, y]);
+}
+// Perform PCA to reduce to 1 component
+const pcaResult = ml.PCA(data, { nComponents: 1 });
+// Project data onto the principal component
+const projectedData = data.map(sample => pcaResult.project(sample));
+// Log the results
+console.log("Original Data (first 5 samples):", data.slice(0, 5));
+console.log("Projected Data (first 5 samples):", projectedData.slice(0, 5));
+console.log("Principal Components:", pcaResult.components);
+console.log("Explained Variance Ratio:", pcaResult.explainedVarianceRatio);
+```
+
+***
+
 
