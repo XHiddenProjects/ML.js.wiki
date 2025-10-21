@@ -259,3 +259,42 @@ const testFeatures = [
 const predictions = testFeatures.map(f => svmModel.predict(f));
 console.log('Predictions:', predictions);
 ```
+
+***
+
+# K-nearest neighbors (KNN)
+**K-nearest neighbors (KNN)** algorithm is a non-parametric, supervised learning method used for both classification and regression tasks.
+
+## How to use
+```js
+Supervised.KNN(trainingData, testPoint, k);
+/*
+ * @returns
+ * predictedLabel: String, 
+ * distance: Number, 
+ * neighborCount: Number
+ */
+```
+
+## Example
+```js
+// Sample training data
+const trainingData = [
+    { features: [1.0, 2.0], label: 'A' },
+    { features: [1.5, 1.8], label: 'A' },
+    { features: [5.0, 8.0], label: 'B' },
+    { features: [8.0, 8.0], label: 'B' },
+    { features: [1.0, 0.6], label: 'A' },
+    { features: [9.0, 11.0], label: 'B' }
+];
+// Test point to classify
+const testPoint = [2.0, 3.0];
+// Number of neighbors to consider
+const k = 3;
+// Call the KNN function
+const result = KNN(trainingData, testPoint, k);
+console.log(`Predicted Label: ${result.predictedLabel}`);
+console.log(`Distance to neighbors: ${result.distance}`);
+console.log(`Number of neighbors with this label: ${result.neighborCount}`);
+```
+
