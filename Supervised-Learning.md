@@ -76,7 +76,7 @@ console.log("Classified as:", prediction);
 ## How to use
 To use this make sure you use the `DecisionTree()` method
 ```js
-Supervised.decisionTree(x,y, options = {});
+Supervised.DecisionTree(x,y, options = {});
 /*
  * @returns
  * predict: (arg0: number[]) => any;
