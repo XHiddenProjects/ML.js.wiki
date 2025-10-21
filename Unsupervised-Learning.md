@@ -248,6 +248,42 @@ console.log(embeddedPoints);
 
 ***
 
+# Density-Based Spatial Clustering of Applications with Noise (DBScan)
+**Density-Based Spatial Clustering of Applications with Noise (DBSCAN)** is a powerful, density-based clustering algorithm that groups together points that are closely packed while marking outliers as noise.
+
+## How to use
+```js
+Unsupervised.DScan(eps, minPts, points);
+/*
+ * @returns
+ * Number[]
+ */
+```
+
+## Example
+```js
+import { Unsupervised } from './classes/machine_learning.class.js';
+const ml = new Unsupervised();
+
+// Sample data points
+const dataPoints = [
+    [1.0, 2.0],
+    [1.5, 1.8],
+    [5.0, 8.0],
+    [8.0, 8.0],
+    [1.2, 0.8],
+    [9.0, 11.0],
+    [8.5, 9.0],
+    [0.5, 1.0]
+];
+// Create a DBScan instance with eps=2.0 and minPts=2
+const dbscan = ml.DBScan(2.0, 2, dataPoints);
+// Output the results
+console.log("Data Points:", dataPoints);
+console.log("Cluster Labels:", dbscan);
+```
+
+***
 
 
 
