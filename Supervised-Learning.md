@@ -368,7 +368,7 @@ console.log('Model accuracy:', evaluation.accuracy);
 ***
 
 
-# Gradient Boosting Machine (GBM)
+# GBM
 **Gradient Boosting Machine (GBM)** is a forward learning ensemble method that sequentially builds regression or classification trees to create a strong predictive model from multiple weak learners, typically decision trees.
 
 ## How to use
