@@ -1,4 +1,4 @@
-# Natural Language Processing (NLP)
+# Introduction
 **Natural Language Processing (NLP)** is a subfield of artificial intelligence (AI) that enables computers to understand, interpret, and generate human language.
 
 ## Setting up
