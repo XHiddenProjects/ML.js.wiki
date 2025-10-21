@@ -17,6 +17,7 @@ Supervised.LinearRegression(x,y);
  * rSquared: number,
  * residuals: number[],
  * standardError: number
+ * bestFit: {x: Number[], y: Number[]}
  */
 ```
 ## Example
