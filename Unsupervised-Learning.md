@@ -248,7 +248,7 @@ console.log(embeddedPoints);
 
 ***
 
-# Density-Based Spatial Clustering of Applications with Noise (DBScan)
+# Density-Based Spatial Clustering of Applications with Noise (DBSCAN)
 **Density-Based Spatial Clustering of Applications with Noise (DBSCAN)** is a powerful, density-based clustering algorithm that groups together points that are closely packed while marking outliers as noise.
 
 ## How to use
