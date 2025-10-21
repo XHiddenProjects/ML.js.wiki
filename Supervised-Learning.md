@@ -368,3 +368,68 @@ console.log('Model accuracy:', evaluation.accuracy);
 ***
 
 
+# Gradient Boosting Machine (GBM)
+**Gradient Boosting Machine (GBM)** is a forward learning ensemble method that sequentially builds regression or classification trees to create a strong predictive model from multiple weak learners, typically decision trees.
+
+## How to use
+```js
+Supervised.GBM(data, features = [], options = {});
+/*
+ * @returns
+ * predictedLabel: String, 
+ * distance: Number, 
+ * neighborCount: Number,
+ * predict: (sample: any) => number,
+ * predictAll(samples: any): any,
+ * initialPrediction: number,
+ * stumps: {},
+ * nEstimators: any,
+ * learningRate: any,
+ * features: {};)
+ */
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| nEstimators | Number | `100` |The number of trees in the ensemble model. More trees can improve performance but increase computational cost.|
+| learningRate | Number | `0.1` | The step size at each iteration while moving toward a minimum of the loss function. Smaller values make the model more robust but require more trees.|
+| maxDepth | Number | `1` | The maximum depth of each tree. Limits how complex each tree can grow, helping to prevent overfitting. |
+| minSamplesSplit | Number | `2` | The minimum number of samples required to split an internal node. Higher values prevent the model from creating nodes that split on very small sample sizes. |
+| minSamplesLeaf | Number | `1` | The minimum number of samples required to be at a leaf node. Ensures leaves have enough samples to be meaningful. |
+| subsample | Number | `1.0` | The fraction of samples to be used for fitting the individual base learners. Used in methods like stochastic gradient boosting to introduce randomness. |
+| max_features | Number | `nFeatures` | he number of features to consider when looking for the best split at each node. Controls the randomness and diversity of the trees. |
+
+## Example
+```js
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Synthetic dataset: y = 2 * x + noise
+const data = [];
+for (let i = 0; i < 100; i++) {
+    const x = Math.random() * 10;
+    const y = 2 * x + (Math.random() - 0.5);
+    data.push([x, y]);
+}
+
+// Train GBM model
+const gbm = ml.GBM(data, ['x'], {
+    nEstimators: 50,
+    learningRate: 0.1,
+    maxDepth: 1,
+    minSampleSplit: 2,
+    minSamplesLeaf: 1,
+    subsample: 0.8,
+    max_features: 1
+});
+
+// Make predictions
+const testSamples = [0, 2, 4, 6, 8, 10].map(x => [x]);
+const predictions = gbm.predictAll(testSamples);
+
+console.log("Test inputs:", testSamples);
+console.log("Predictions:", predictions);
+```
+
+***
+
