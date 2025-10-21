@@ -49,6 +49,13 @@ Supervised.LogisticRegression(x,y, options = {});
  * drawDecisionBoundary: function(minX, maxX, step): Array
  */
 ```
+
+## Options
+| name | type | default | Extra |
+| ---- | ---- | ------- | ----- |
+| learningRate | Number | `0.001` | |
+| iterations | Number   | `1000` |  |
+
 ## Example
 To use the method here is the code to use it
 ```js
@@ -98,6 +105,14 @@ Supervised.DecisionTree(data, features = [], options = {});
  * features: any[];
  */
 ```
+
+## Options
+| name | type | default | Extra |
+| ---- | ---- | ------- | ----- |
+| maxDepth | Number | `10` |    |
+| minSamplesSplit | Number | `2` | | 
+
+
 ## Example
 ```js
 import { Supervised } from './classes/machine_learning.class.js';
@@ -137,6 +152,14 @@ Supervised.RandomForest(data, features = [], options = {});
  * featureSubsetSize: number
  */
 ```
+## Options
+| name | type | default | Extra |
+| ---- | ---- | ------- | ----- |
+| nEstimators | Number  | `10` |  |
+| maxDepth    | Number | `10`  |  |
+| minSamplesSplit | Number | `2` | |
+| maxFeatures | Number | `features.length|1` | | 
+
 ## Example
 ```js
 import { Supervised } from './classes/machine_learning.class.js';
@@ -179,4 +202,60 @@ newSamples.forEach((sample, index) => {
 
 ***
 
+# Support Vector Machines (SVM)
+**Support Vector Machines (SVMs)** are a set of supervised learning methods used for classification, regression, and outlier detection.
 
+## How to use
+```js
+Supervised.SVM(features, labels, options = {});
+/*
+ * @returns
+ * SVM
+ */
+```
+## Options
+| name | type | default | Extra |
+| ---- | ---- | ------- | ----- |
+| cost | Number | `1`     |     |
+| tol  | Number | `1e-4`  |     |
+| maxPasses | Number | `10` |   |
+| maxIterations | Number | `10000` |   |
+| kernal | String | `linear` |         |
+| kernalOptions | Object | `{}` | {degree: Number, gamma: Number, coef0: Number} |
+| positiveClass | Number | `1`  |  |
+
+## Example
+```js
+import { Supervised } from './classes/machine_learning.class.js';
+const ml = new Supervised();
+// Sample training data: features and labels
+const features = [
+  [1.0, 2.0],
+  [2.0, 3.0],
+  [3.0, 3.0],
+  [2.0, 1.0],
+  [3.0, 2.0],
+];
+const labels = [1, 1, 1, -1, -1];
+// Configuration options for the SVM
+const options = {
+  cost: 1.0,
+  tol: 0.001,
+  maxPasses: 10,
+  maxIterations: 1000,
+  kernel: 'rbf',
+  kernelOptions: {
+    gamma: 0.5
+  },
+  positiveClass: 1
+};
+// Creating and training the SVM
+const svmModel = ml.SVM(features, labels, options);
+// Now you can use svmModel to predict new data
+const testFeatures = [
+  [2.5, 2.5],
+  [1.5, 1.0],
+];
+const predictions = testFeatures.map(f => svmModel.predict(f));
+console.log('Predictions:', predictions);
+```
