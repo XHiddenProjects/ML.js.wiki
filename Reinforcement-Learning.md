@@ -399,7 +399,8 @@ console.table({
 });
 ```
 
-**# PGM**
+# PGM
+
 **Policy Gradient agent (PGMs)** approach that directly optimizes a policy to maximize expected cumulative rewards. 
 
 ## How to use
@@ -511,3 +512,4 @@ class TwoArmedBandit {
 
 
 # DDPG
+**Deep Deterministic Policy Gradient (DDPG)** is a reinforcement learning algorithm designed for environments with continuous action spaces
