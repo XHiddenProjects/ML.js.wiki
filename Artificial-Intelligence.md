@@ -114,3 +114,4 @@ const newResult = loadedNLP.process("Bye now!");
 console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult.intent.score}`);
 ```
 
+# PixelDetection
