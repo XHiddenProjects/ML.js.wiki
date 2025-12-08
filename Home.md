@@ -34,4 +34,4 @@ Click _[Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-S
   * [PGM](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#pgm)
   * [DDPG](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#ddpg)
 * [Artificial Intelligence](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence)
-  * [NLP](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#natural-language-processing-nlp)
+  * [Natural Language Processing (NLP)](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#natural-language-processing-nlp)
