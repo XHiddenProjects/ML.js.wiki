@@ -399,6 +399,115 @@ console.table({
 });
 ```
 
-# PGM
+**# PGM**
+**Policy Gradient agent (PGMs)** approach that directly optimizes a policy to maximize expected cumulative rewards. 
+
+## How to use
+```js
+import { Reinforcement } from "./classes/machine_learning.class.js";
+const r = new Reinforcement();
+r.PGM()
+```
+
+## Example
+```js
+import { Reinforcement } from "./classes/machine_learning.class.js";
+import { MLMath } from "./classes/mlmath.class.js";
+// --- Simple environment: 2-armed bandit ------------------------------------
+// Each step: you provide a "state" vector and the bandit rewards.
+// We'll use a fixed 2-D state for illustration. Arm 0 pays ~0.2, Arm 1 pays ~0.8.
+class TwoArmedBandit {
+    constructor() {
+        this.actionSize = 2;
+        // Fixed state (you can randomize or parameterize if you want)
+        this.state = [1.0, 0.0]; // Example 2-D state vector
+    }
+
+    reset() {
+        // For bandits, an "episode" can be a single decision; keep it trivial.
+        return [...this.state];
+    }
+
+    step(action) {
+        // Stochastic rewards: arm 0 -> Bernoulli(0.2), arm 1 -> Bernoulli(0.8)
+        const p = action === 0 ? 0.2 : 0.8;
+        const reward = Math.random() < p ? 1 : 0;
+
+        // Bandit episodes end immediately after one action
+        const done = true;
+        const nextState = [...this.state];
+        return { nextState, reward, done };
+    }
+    }
+
+    // --- PMG Demo ----------------------------------------------------------------
+
+    (async function runPGMDemo() {
+    const env = new TwoArmedBandit();
+
+    // Your library exposes PGM via Reinforcement.PGM(stateSize, actionSize, learningRate)
+    // PolicyGradient in pgm.js expects (stateSize, actionSize, learningRate = 0.01)
+    // We'll use stateSize=2, actionSize=2, learningRate=0.05 for faster demo convergence.
+    const r = new Reinforcement(); // [3](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
+    const stateSize = 2;
+    const actionSize = env.actionSize;
+    const learningRate = 0.05;
+
+    const agent = r.PGM(stateSize, actionSize, learningRate); // [3](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
+
+    // Training parameters
+    const episodes = 200;              // Number of episodes to play
+    const printEvery = 20;             // Log progress cadence
+    const baselineReward = 0;          // No baseline; rewards are normalized in agent.update()
+
+    // Stats
+    let movingAvg = 0;
+    const alphaMA = 0.05;              // Moving average smoothing
+
+    for (let ep = 1; ep <= episodes; ep++) {
+        const episodeStates = [];
+        const episodeActions = [];
+        const episodeRewards = [];
+
+        // Bandit: one decision per episode
+        let state = env.reset();         // e.g., [1.0, 0.0]
+
+        // Select action using current policy
+        const action = agent.selectAction(state); // from pgm.js [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/pgm.js)
+
+        // Step the environment
+        const { nextState, reward, done } = env.step(action);
+
+        // Collect trajectory (single timestep here)
+        episodeStates.push(state);
+        episodeActions.push(action);
+        episodeRewards.push(reward - baselineReward);
+
+        // Update policy with the episode roll-out
+        agent.update(episodeStates, episodeActions, episodeRewards); // from pgm.js [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/pgm.js)
+
+        // Track moving average of rewards
+        movingAvg = (1 - alphaMA) * movingAvg + alphaMA * reward;
+
+        if (ep % printEvery === 0) {
+        // Quick peek at the policy: softmax over current linear scores for the fixed state
+        const scores = agent.weights.map((row) =>
+            row.reduce((sum, w, j) => sum + w * state[j], 0)
+        );
+        const probs = MLMath.Softmax(scores);
+        console.log(
+            `Episode ${ep}: reward=${reward.toFixed(2)} | movingAvg=${movingAvg.toFixed(3)} | π(a|s)=[${probs.map(p => p.toFixed(3)).join(", ")}]`
+        );
+        }
+
+        if (!done) {
+        state = nextState;
+        }
+    }
+
+    console.log("Training complete.");
+})();
+```
+
 
 # DDPG
