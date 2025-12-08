@@ -263,7 +263,6 @@ r.SARSA();
  */
 
 import { Reinforcement } from "./classes/machine_learning.class.js"; // uses Reinforcement.SARSA(...) factory
-// Note: The SARSA class expects states[], actions[], and an env with reset() & step() methods. [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
 
 /** ---- Build a small GridWorld environment ---- */
 class GridWorld {
@@ -331,7 +330,7 @@ for (let y = 0; y < HEIGHT; y++) {
 const actions = ["UP", "DOWN", "LEFT", "RIGHT"];
 
 /** ---- Create SARSA agent via your factory ---- */
-// Reinforcement.SARSA(states, actions, { alpha, gamma, epsilon }) returns an agent with .chooseAction, .update, .runEpisode, and Q table. [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)[1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
+
 const r = new Reinforcement();
 const agent = r.SARSA(states, actions, {
   alpha: 0.2,   // learning rate
@@ -344,7 +343,7 @@ const env = new GridWorld(WIDTH, HEIGHT);
 const EPISODES = 200;
 
 for (let ep = 1; ep <= EPISODES; ep++) {
-    agent.runEpisode(env, /*maxSteps*/ 200); // internally: reset->chooseAction->step->update loop (on-policy) [1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
+    agent.runEpisode(env, /*maxSteps*/ 200);
     // Optional: simple annealing of epsilon
     if (ep % 50 === 0) {
         agent.epsilon = Math.max(0.05, agent.epsilon * 0.9);
@@ -356,7 +355,6 @@ for (let ep = 1; ep <= EPISODES; ep++) {
 function bestActionFor(state) {
     const q = agent.Q[state];
     if (!q) return null;
-    // choose the action with max Q(s,a); break ties randomly (same logic as chooseAction exploit path) [1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
     let maxQ = -Infinity;
     let best = [];
     for (const a of actions) {
@@ -449,12 +447,11 @@ class TwoArmedBandit {
     // Your library exposes PGM via Reinforcement.PGM(stateSize, actionSize, learningRate)
     // PolicyGradient in pgm.js expects (stateSize, actionSize, learningRate = 0.01)
     // We'll use stateSize=2, actionSize=2, learningRate=0.05 for faster demo convergence.
-    const r = new Reinforcement(); // [3](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
     const stateSize = 2;
     const actionSize = env.actionSize;
     const learningRate = 0.05;
 
-    const agent = r.PGM(stateSize, actionSize, learningRate); // [3](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
+    const agent = r.PGM(stateSize, actionSize, learningRate);
 
     // Training parameters
     const episodes = 200;              // Number of episodes to play
@@ -474,7 +471,7 @@ class TwoArmedBandit {
         let state = env.reset();         // e.g., [1.0, 0.0]
 
         // Select action using current policy
-        const action = agent.selectAction(state); // from pgm.js [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/pgm.js)
+        const action = agent.selectAction(state); 
 
         // Step the environment
         const { nextState, reward, done } = env.step(action);
@@ -485,7 +482,7 @@ class TwoArmedBandit {
         episodeRewards.push(reward - baselineReward);
 
         // Update policy with the episode roll-out
-        agent.update(episodeStates, episodeActions, episodeRewards); // from pgm.js [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/pgm.js)
+        agent.update(episodeStates, episodeActions, episodeRewards);
 
         // Track moving average of rewards
         movingAvg = (1 - alphaMA) * movingAvg + alphaMA * reward;
