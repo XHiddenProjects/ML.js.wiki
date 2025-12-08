@@ -12,6 +12,14 @@ Reinforcement.QLearning(states, action, options={});
  * @returns QLearning
  */
 ```
+## Options
+| name | type | default	| Description |
+| ---- | ---- | ------- | ----------- |
+| learningRate | Number | 0.1 | Changes the learning rate of the algorithm (alpha) |
+| discountFactor | Number | 0.9 | Adds a discount factor to it (gamma) |
+| epsilon | Number | 0.2 | exploration rate |
+
+
 ## Exmaple
 ```js
 import { Reinforcement } from "./classes/machine_learning.class.js"; // facade that returns a QLearning agent
