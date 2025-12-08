@@ -149,8 +149,8 @@ const detect = new PixelDetection({
 });
 
 const x = await detect.compare(
-    'Image1',
-    'Image2'
+    'Image1|Video1',
+    'Image2|Video2'
 );
 
 console.log(x);
