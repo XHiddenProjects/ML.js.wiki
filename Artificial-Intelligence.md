@@ -118,3 +118,40 @@ console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult
 **PixelDetection** is an AI that can compare 2 images or videos by using CNNs algorithm
 
 ## Setting up
+```js
+import { PixelDetection } from "./classes/artificial_intelligence.class.js";
+const detection = new PixelDetection({
+//Options...
+})
+```
+
+## Options
+| Name | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| targetSize | Number | `256` | Square target dimension (px) for analysis. |
+| resizeMode | String | `'contain'` | Canvas fitting strategy |
+| grayscale | Boolean | `true` | Convert to grayscale before metrics. |
+| weights | Object | `{}` | Metric weights; keys: mse, psnr, ssim, hist, phash. |
+| videoFrameSamples | Number | `12` | Number of frames to sample when comparing videos. |
+| maxPSNR | Number | `60` | Upper bound to normalize PSNR (dB) into [0..1]. |
+
+## Demo code
+```js
+// PixelDetector
+import { PixelDetection } from "./classes/artificial_intelligence.class.js";
+const detect = new PixelDetection({
+    targetSize: 256,
+    resizeMode: 'contain',
+    grayscale: true,
+    videoFrameSamples: 12,
+    weights: {mse: 1, psnr: 1, ssim: 2, hist: 1, phash: 2},
+    maxPSNR: 60
+});
+
+const x = await detect.compare(
+    'Image1',
+    'Image2'
+);
+
+console.log(x);
+```
