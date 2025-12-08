@@ -1,5 +1,5 @@
 # Introduction
-Combined machine learning methods.
+**Artificial intelligence (AI)** is the capability of computational systems to perform tasks typically associated with human intelligence
 
 # Natural Language Processing (NLP)
 **Natural Language Processing (NLP)** is a subfield of artificial intelligence (AI) that enables computers to understand, interpret, and generate human language.
