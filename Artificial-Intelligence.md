@@ -1,10 +1,10 @@
-## Introduction
+# Introduction
 Combined machine learning methods.
 
-## Natural Language Processing (NLP)
+# Natural Language Processing (NLP)
 **Natural Language Processing (NLP)** is a subfield of artificial intelligence (AI) that enables computers to understand, interpret, and generate human language.
 
-### Setting up
+## Setting up
 To set up the NLP you have to import it from _./classes/artificial_intelligence.class.js_
 ```js
 import { NLP } from "./classes/artificial_intelligence.class.js";
@@ -14,7 +14,7 @@ const nlp = new NLP();
 
 ***
 
-### Adding dictionary/train
+## Adding dictionary/train
 
 ```js
 // Create a language dictionary (this is required)
@@ -42,7 +42,7 @@ to train your model
 
 ***
 
-### Inputting/Outputting response
+## Inputting/Outputting response
 To input and output the response, you will have to use the `process()` method
 
 ```js
@@ -56,7 +56,7 @@ console.log(result.answers[randomResponse]);
 
 ***
 
-### Importing/Exporting Model
+## Importing/Exporting Model
 You can import and export model in JSON format
 
 To export model, use the `toJSON()` method
@@ -77,7 +77,7 @@ const newResult = loadedNLP.process("Bye now!");
 ***
 
 
-### Full demo code
+## Full demo code
 ```js
 import { NLP } from "./classes/artificial_intelligence.class.js";
 // Instantiate the NLP class
