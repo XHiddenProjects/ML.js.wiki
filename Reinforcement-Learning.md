@@ -110,3 +110,10 @@ for (let s = 0; s < NUM_STATES; s++) {
 
 ```
 
+# DQN
+
+# SARSA
+
+# PGM
+
+# DDPG
