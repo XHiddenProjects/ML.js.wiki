@@ -15,9 +15,9 @@ Reinforcement.QLearning(states, action, options={});
 ## Options
 | name | type | default	| Description |
 | ---- | ---- | ------- | ----------- |
-| learningRate | Number | 0.1 | Changes the learning rate of the algorithm (alpha) |
-| discountFactor | Number | 0.9 | Adds a discount factor to it (gamma) |
-| epsilon | Number | 0.2 | exploration rate |
+| learningRate | Number | `0.1` | Changes the learning rate of the algorithm (alpha) |
+| discountFactor | Number | `0.9` | Adds a discount factor to it (gamma) |
+| epsilon | Number | `0.2` | exploration rate |
 
 
 ## Exmaple
@@ -111,6 +111,118 @@ for (let s = 0; s < NUM_STATES; s++) {
 ```
 
 # DQN
+**Deep Q-Network (DQN)** is a reinforcement learning algorithm that combines Q-learning with deep neural networks to enable agents to learn optimal actions in complex environments
+
+## How to use
+```js
+import { Reinforcement } from "./classes/machine_learning.class.js";
+const r = new Reinforcement();
+r.DQN();
+/*
+ * @returns DQNAgent
+ */
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| stateSize | Number | `undefined` | Size of state vector |
+| actionSize | Number | `undefined` | Number of possible actions |
+| hiddenSize | Number | `24` | Number of neurons in hidden layer |
+| memoryCapacity | Number | `10000` | Replay memory capacity |
+| batchSize | Number | `32` | Batch size for training |
+| gamma | Number | `0.95` | Discount factor |
+| epsilon | Number | `1.0` | Exploration rate |
+| epsilonDecay | Number | `0.995` | Decay rate of epsilon |
+| epsilonMin | Number | `0.01` | Minimum epsilon |
+| learningRate | Number | `0.01` | Learning rate for training |
+
+## Example
+```js
+
+import { Reinforcement } from "./classes/machine_learning.class.js";
+
+// --- Tiny 1D environment for a quick DQN demo ---
+class OneDimCenteringEnv {
+    constructor() {
+        this.reset();
+    }
+    reset() {
+        // start at random position in [-1, 1]
+        this.x = (Math.random() * 2) - 1;
+        return this.state(); // [x]
+    }
+    state() {
+        return [this.x];
+    }
+    step(action) {
+        // action: 0=left, 1=right
+        const stepSize = 0.05;
+        if (action === 0) this.x -= stepSize;
+        else this.x += stepSize;
+
+        // clip position to [-1, 1]
+        this.x = Math.max(-1, Math.min(1, this.x));
+
+        // reward: +1 when near center, tiny penalty otherwise
+        const done = Math.abs(this.x) <= 0.05;
+        const reward = done ? 1.0 : -0.01;
+
+        return {
+        nextState: this.state(),
+        reward,
+        done
+        };
+    }
+}
+// --- Create DQN agent via Reinforcement.DQN ---
+const R = new Reinforcement();
+
+// Match DQNAgent config expected by extras/dqn.js
+// stateSize = 1 (x), actionSize = 2 (left/right)
+const agent = R.DQN({
+    stateSize: 1,
+    actionSize: 2,
+    options: {
+        hiddenSize: 24,
+        memoryCapacity: 10000,
+        batchSize: 32,
+        gamma: 0.95,
+        epsilon: 0.05,        // start exploring
+        epsilonDecay: 0.997, // decay per replay()
+        epsilonMin: 0.01,
+        learningRate: 0.01
+    }
+});
+const env = new OneDimCenteringEnv();
+async function train(episodes = 50, maxSteps = 200) {
+    for (let ep = 1; ep <= episodes; ep++) {
+        let state = env.reset();     // [x]
+        let totalReward = 0;
+
+        for (let t = 0; t < maxSteps; t++) {
+        // choose action via epsilon-greedy policy
+        const action = agent.act(state);
+        // environment transition
+        const { nextState, reward, done } = env.step(action);
+        // store experience
+        agent.remember(state, action, reward, nextState, done);
+        // train from replay memory
+        agent.replay();
+        // advance
+        totalReward += reward;
+        state = nextState;
+        if (done) break;
+        }
+        console.log(`Episode ${ep} | totalReward=${totalReward.toFixed(3)} | epsilon=${agent.epsilon.toFixed(3)}`);
+    }
+    console.log("Training complete.");
+    console.log("Last immediate reward:", agent.immediateReward());
+    console.log("Accumulated reward score:", agent.rewardScore());
+}
+// Kick off training
+train(50, 200).catch(console.error);
+```
 
 # SARSA
 
