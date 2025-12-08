@@ -14,7 +14,6 @@ Reinforcement.QLearning(states, action, options={});
 ```
 ## Exmaple
 ```js
-// ml.js
 import { Reinforcement } from "./classes/machine_learning.class.js"; // facade that returns a QLearning agent
 // The facade calls new QLearning(numStates, numActions, learningRate, discountFactor, epsilon).
 // API we will use: chooseAction(state), updateQTable(state, action, reward, nextState), getQTable()
