@@ -9,7 +9,6 @@ Click _[Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-S
 * [Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started)
   * [Importing ML Class](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started#importing-ml-class)
   * [Importing AI Class](https://github.com/XHiddenProjects/ML.js/wiki/Getting-Started#importing-ai-algorithms) 
-* [NLP - Natural Language Processing](https://github.com/XHiddenProjects/ML.js/wiki/Natural-Language-Processing-(NLP))
 * [Supervised Learning](https://github.com/XHiddenProjects/ML.js/wiki/Supervised-Learning)
   * [Linear Regression](https://github.com/XHiddenProjects/ML.js/wiki/Supervised-Learning#linear-regression)
   * [Logistic Regression](https://github.com/XHiddenProjects/ML.js/wiki/Supervised-Learning#logistic-regression)
@@ -34,3 +33,5 @@ Click _[Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-S
   * [SARSA](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#sarsa)
   * [PGM](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#pgm)
   * [DDPG](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#ddpg)
+* [Artificial Intelligence](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence)
+  * [NLP](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#natural-language-processing-nlp)
