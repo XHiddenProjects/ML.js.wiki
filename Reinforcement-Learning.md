@@ -513,3 +513,24 @@ class TwoArmedBandit {
 
 # DDPG
 **Deep Deterministic Policy Gradient (DDPG)** is a reinforcement learning algorithm designed for environments with continuous action spaces
+
+## How to use
+```js
+import { Reinforcement } from "./classes/machine_learning.class.js";
+const r = new Reinforcement();
+r.DDPG()
+```
+
+## Options
+| name | type | default | description |
+| ---- | ---- | ------- | ----------- |
+| gamma | Number | `0.99` | Discount factor for future rewards. |
+| actorLearningRate | Number | `0.001` | Learning rate for the actor network. |
+| criticLearningRate | Number | `0.002` | Learning rate for the critic network. |
+| memoryCapacity | Number | `10000` | Capacity of the experience replay buffer. |
+| batchSize | Number | `64` | Batch size for training. |
+
+## Example
+```js
+
+```
