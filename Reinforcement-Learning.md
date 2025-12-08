@@ -225,6 +225,179 @@ train(50, 200).catch(console.error);
 ```
 
 # SARSA
+**State-Action-Reward-State-Action (SARSA)**, is an on-policy reinforcement learning algorithm used to learn optimal policies in environments modeled as Markov decision processes
+
+## How to use
+```js
+import { Reinforcement } from "./classes/machine_learning.class";
+const r = new Reinforcement();
+r.SARSA();
+/*
+ * @reutrns SARSA
+ */
+```
+
+## Options
+
+| name | type | default | description |
+| alpha | Number | `0.1` | Learning rate. |
+| gamma | Number | `0.9` | Discount factor. |
+| epsilon | Number | `0.1` | Exploration rate. |
+
+## Example
+```js
+
+/**
+ * Demo: Train SARSA on a 4x4 GridWorld using your ml.js setup.
+ *
+ * Grid:
+ *  S . . .
+ *  . # . .
+ *  . . . .
+ *  . . . G
+ *
+ * S = start (0,0)
+ * G = goal  (3,3)
+ * # = wall  (1,1) impassable
+ * Reward: -1 per step, +10 at goal
+ */
+
+import { Reinforcement } from "./classes/machine_learning.class.js"; // uses Reinforcement.SARSA(...) factory
+// Note: The SARSA class expects states[], actions[], and an env with reset() & step() methods. [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)
+
+/** ---- Build a small GridWorld environment ---- */
+class GridWorld {
+    constructor(width = 4, height = 4) {
+        this.w = width;
+        this.h = height;
+        this.start = { x: 0, y: 0 };
+        this.goal = { x: 3, y: 3 };
+        this.walls = new Set(["1,1"]); // (x=1,y=1) is blocked
+        this.state = this._toState(this.start.x, this.start.y);
+    }
+
+    /** map (x,y) -> state string "x,y" (matches SARSA Q-table key usage) */
+    _toState(x, y) {
+        return `${x},${y}`;
+    }
+
+    /** reset() returns initial state string */
+    reset() {
+        this.state = this._toState(this.start.x, this.start.y);
+        return this.state;
+    }
+
+    /**
+     * step(state, action) -> { nextState, reward, done }
+     * Allowed actions: 'UP','DOWN','LEFT','RIGHT'
+     */
+    step(state, action) {
+        const [sx, sy] = state.split(",").map(Number);
+        let nx = sx, ny = sy;
+
+        switch (action) {
+        case "UP":    ny = Math.max(0, sy - 1); break;
+        case "DOWN":  ny = Math.min(this.h - 1, sy + 1); break;
+        case "LEFT":  nx = Math.max(0, sx - 1); break;
+        case "RIGHT": nx = Math.min(this.w - 1, sx + 1); break;
+        default: break;
+        }
+
+        const blocked = this.walls.has(`${nx},${ny}`);
+        if (blocked) { // bump into wall: stay put, small penalty
+        nx = sx; ny = sy;
+        }
+
+        const nextState = this._toState(nx, ny);
+        const atGoal = (nx === this.goal.x && ny === this.goal.y);
+
+        // reward shaping
+        const reward = atGoal ? 10 : (blocked ? -2 : -1);
+        const done = atGoal;
+
+        this.state = nextState;
+        return { nextState, reward, done };
+    }
+}
+
+/** ---- Define state & action spaces for SARSA ---- */
+const WIDTH = 4, HEIGHT = 4;
+const states = [];
+for (let y = 0; y < HEIGHT; y++) {
+    for (let x = 0; x < WIDTH; x++) {
+        states.push(`${x},${y}`);
+    }
+}
+const actions = ["UP", "DOWN", "LEFT", "RIGHT"];
+
+/** ---- Create SARSA agent via your factory ---- */
+// Reinforcement.SARSA(states, actions, { alpha, gamma, epsilon }) returns an agent with .chooseAction, .update, .runEpisode, and Q table. [2](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/machine_learning.class.js)[1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
+const r = new Reinforcement();
+const agent = r.SARSA(states, actions, {
+  alpha: 0.2,   // learning rate
+  gamma: 0.95,  // discount factor
+  epsilon: 0.2  // exploration rate
+});
+
+/** ---- Train for multiple episodes ---- */
+const env = new GridWorld(WIDTH, HEIGHT);
+const EPISODES = 200;
+
+for (let ep = 1; ep <= EPISODES; ep++) {
+    agent.runEpisode(env, /*maxSteps*/ 200); // internally: reset->chooseAction->step->update loop (on-policy) [1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
+    // Optional: simple annealing of epsilon
+    if (ep % 50 === 0) {
+        agent.epsilon = Math.max(0.05, agent.epsilon * 0.9);
+        console.log(`Episode ${ep} done. epsilon=${agent.epsilon.toFixed(3)}`);
+    }
+}
+
+/** ---- Inspect learned policy & Q-values ---- */
+function bestActionFor(state) {
+    const q = agent.Q[state];
+    if (!q) return null;
+    // choose the action with max Q(s,a); break ties randomly (same logic as chooseAction exploit path) [1](https://ashlanduniversity-my.sharepoint.com/personal/gzeager_ashland_edu/Documents/Microsoft%20Copilot%20Chat%20Files/sarsa.js)
+    let maxQ = -Infinity;
+    let best = [];
+    for (const a of actions) {
+        const val = q[a];
+        if (val > maxQ) { maxQ = val; best = [a]; }
+        else if (val === maxQ) { best.push(a); }
+    }
+    return best.length ? best[Math.floor(Math.random() * best.length)] : null;
+}
+
+// Print a small policy grid (arrows) and a few Q-values
+console.log("\nLearned policy (best action per state):");
+for (let y = 0; y < HEIGHT; y++) {
+    let row = "";
+    for (let x = 0; x < WIDTH; x++) {
+        const s = `${x},${y}`;
+        let symbol = "•";
+        if (s === `${env.goal.x},${env.goal.y}`) symbol = "G";
+        else if (s === `${env.start.x},${env.start.y}`) symbol = "S";
+        else if (env.walls.has(s)) symbol = "#";
+        else {
+        const a = bestActionFor(s);
+        symbol =
+            a === "UP" ? "↑" :
+            a === "DOWN" ? "↓" :
+            a === "LEFT" ? "←" :
+            a === "RIGHT" ? "→" : "•";
+        }
+        row += ` ${symbol} `;
+    }
+    console.log(row);
+}
+
+console.log("\nSample Q-values around start:");
+console.table({
+    "0,0": agent.Q["0,0"],
+    "0,1": agent.Q["0,1"],
+    "1,0": agent.Q["1,0"],
+    "1,1 (wall)": agent.Q["1,1"]
+});
+```
 
 # PGM
 
