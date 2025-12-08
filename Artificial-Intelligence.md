@@ -115,3 +115,6 @@ console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult
 ```
 
 # PixelDetection
+**PixelDetection** is an AI that can compare 2 images or videos by using CNNs algorithm
+
+## Setting up
