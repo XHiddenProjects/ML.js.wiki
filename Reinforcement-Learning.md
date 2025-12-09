@@ -529,5 +529,135 @@ r.DDPG()
 
 ## Example
 ```js
+import { Reinforcement } from "./classes/machine_learning.class.js"; // uses extras/ddpg.js under the hood
 
+/**
+ * Simple 1-D environment:
+ * - State: [position, velocity]  => stateSize = 2
+ * - Action: [acceleration]       => actionSize = 1, clipped to [-1, 1]
+ * - Dynamics: v <- v + a ; x <- x + v ; both lightly damped
+ * - Reward: negative distance to target, small penalty on action magnitude
+ * - Episode terminates if within epsilon of target or after maxSteps.
+ */
+class OneDReachEnv {
+  constructor({
+    target = 1.0,
+    maxSteps = 200,
+    startRange = 1.0,
+    damping = 0.95,
+    actionClip = 1.0,
+    dt = 1.0,
+    doneEpsilon = 0.02,
+  } = {}) {
+    this.target = target;
+    this.maxSteps = maxSteps;
+    this.startRange = startRange;
+    this.damping = damping;
+    this.actionClip = actionClip;
+    this.dt = dt;
+    this.doneEpsilon = doneEpsilon;
+    this.reset();
+  }
+
+  reset() {
+    // randomize start near 0
+    this.x = (Math.random() * 2 - 1) * this.startRange;
+    this.v = 0;
+    this.t = 0;
+    return this.state();
+  }
+
+  state() {
+    return [this.x, this.v];
+  }
+
+  step(actionArr) {
+    // actionArr is [a]; clip to [-actionClip, actionClip]
+    const a = Math.max(-this.actionClip, Math.min(this.actionClip, Number(actionArr[0] || 0)));
+
+    // simple physics
+    this.v = this.v * this.damping + a * this.dt;
+    this.x = this.x + this.v * this.dt;
+    this.t += 1;
+
+    const dist = this.target - this.x;
+    const done = Math.abs(dist) < this.doneEpsilon || this.t >= this.maxSteps;
+
+    // reward: encourage small distance, discourage large action
+    const reward = -(Math.abs(dist)) - 0.01 * Math.abs(a);
+
+    return { nextState: this.state(), reward, done };
+  }
+}
+
+function main() {
+  // --- Create environment & agent ---
+  const env = new OneDReachEnv({ target: 1.0, maxSteps: 200 });
+
+  const stateSize = 2;     // [x, v]
+  const actionSize = 1;    // [a]
+  const options = {
+    gamma: 0.98,            // discount
+    actorLearningRate: 0.0005,
+    criticLearningRate: 0.001,
+    memoryCapacity: 5000,
+    batchSize: 64,
+  };
+
+  const r = new Reinforcement();
+  const agent = r.DDPG(stateSize, actionSize, options);
+  // Reinforcement.DDPG(state, action, options) returns a DDPGAgent constructed from extras/ddpg.js. 
+
+  const episodes = 200;
+  const noiseStdStart = 0.3;
+  const noiseStdEnd = 0.05;
+
+  function linearSchedule(ep, total, start, end) {
+    const f = ep / Math.max(1, total - 1);
+    return start + (end - start) * f;
+  }
+
+  for (let ep = 0; ep < episodes; ep++) {
+    let state = env.reset();
+    let totalReward = 0;
+    const noiseStd = linearSchedule(ep, episodes, noiseStdStart, noiseStdEnd);
+
+    for (let step = 0; step < env.maxSteps; step++) {
+      // --- select action with exploration noise ---
+      const action = agent.act(state, noiseStd); // actor outputs an action;
+
+      // --- environment step ---
+      const { nextState, reward, done } = env.step(action);
+
+      // --- store in replay buffer & train ---
+      agent.remember(state, action, reward, nextState, done); // pushes transition into ReplayBuffer.
+      agent.train(); // samples a batch
+
+      totalReward += reward;
+      state = nextState;
+      if (done) break;
+    }
+
+    if ((ep + 1) % 10 === 0) {
+      console.log(`Episode ${ep + 1}/${episodes} - Total Reward: ${totalReward.toFixed(3)} (noise=${noiseStd.toFixed(3)})`);
+    }
+  }
+
+  // --- Quick deterministic test after training ---
+  let s = env.reset();
+  let trace = [];
+  for (let t = 0; t < env.maxSteps; t++) {
+    const a = agent.act(s, 0.0); // no exploration
+    const { nextState, reward, done } = env.step(a);
+    trace.push({ t, x: s[0], v: s[1], a: a[0], reward });
+    s = nextState;
+    if (done) break;
+  }
+  console.table(trace.slice(0, 20)); // print a preview of the agent behavior
+}
+window.addEventListener('DOMContentLoaded',()=>{
+    document.querySelector('button').addEventListener('click',()=>{
+        main();
+    });
+});
 ```
