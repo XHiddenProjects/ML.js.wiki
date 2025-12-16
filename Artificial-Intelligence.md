@@ -114,8 +114,8 @@ const newResult = loadedNLP.process("Bye now!");
 console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult.intent.score}`);
 ```
 
-# PixelDetection
-**PixelDetection** is an AI that can compare 2 images or videos by using CNNs algorithm
+# Convolutional Neural Network (CNN)
+**CNN** is an AI that can compare 2 images or videos by using CNNs algorithm
 
 ## Setting up
 ```js
@@ -138,8 +138,8 @@ const detection = new PixelDetection({
 ## Demo code
 ```js
 // PixelDetector
-import { PixelDetection } from "./classes/artificial_intelligence.class.js";
-const detect = new PixelDetection({
+import { CNN } from "./classes/artificial_intelligence.class.js";
+const detect = new CNN({
     targetSize: 256,
     resizeMode: 'contain',
     grayscale: true,
