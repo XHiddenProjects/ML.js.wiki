@@ -119,8 +119,8 @@ console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult
 
 ## Setting up
 ```js
-import { PixelDetection } from "./classes/artificial_intelligence.class.js";
-const detection = new PixelDetection({
+import { CNN} from "./classes/artificial_intelligence.class.js";
+const detection = new CNN({
 //Options...
 })
 ```
@@ -137,7 +137,7 @@ const detection = new PixelDetection({
 
 ## Demo code
 ```js
-// PixelDetector
+// CNN
 import { CNN } from "./classes/artificial_intelligence.class.js";
 const detect = new CNN({
     targetSize: 256,
