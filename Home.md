@@ -35,4 +35,4 @@ Click _[Getting Started](https://github.com/XHiddenProjects/ML.js/wiki/Getting-S
   * [DDPG](https://github.com/XHiddenProjects/ML.js/wiki/Reinforcement-Learning#ddpg)
 * [Artificial Intelligence](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence)
   * [Natural Language Processing (NLP)](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#natural-language-processing-nlp)
-  * [PixelDetection](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#pixeldetection)
+  * [Convolutional Neural Network (CNN)](https://github.com/XHiddenProjects/ML.js/wiki/Artificial-Intelligence#cnn)
