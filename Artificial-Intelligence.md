@@ -119,7 +119,7 @@ console.log(`Loaded model - Intent: ${newResult.intent.name}, Score: ${newResult
 
 ## Setting up
 ```js
-import { CNN} from "./classes/artificial_intelligence.class.js";
+import { CNN } from "./classes/artificial_intelligence.class.js";
 const detection = new CNN({
 //Options...
 })
